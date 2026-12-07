@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -22,10 +23,10 @@ try {
   assert.deepEqual(render(), { revision: 1, stage: 4, cast: 7 });
   assert.deepEqual(store.getSnapshot().slices, { stage: { intensity: 4 }, shot: { frame: 0 } });
   const entries = {
-    store: new URL('../../src/document-store.js', import.meta.url).pathname,
-    legacy: new URL('../../src/store/legacy-adapter.js', import.meta.url).pathname,
-    runtime: new URL('../../src/store/runtime-adapters.js', import.meta.url).pathname,
-    react: new URL('../../src/store/use-document-store.js', import.meta.url).pathname,
+    store: fileURLToPath(new URL('../../src/document-store.js', import.meta.url)),
+    legacy: fileURLToPath(new URL('../../src/store/legacy-adapter.js', import.meta.url)),
+    runtime: fileURLToPath(new URL('../../src/store/runtime-adapters.js', import.meta.url)),
+    react: fileURLToPath(new URL('../../src/store/use-document-store.js', import.meta.url)),
   };
   // App deliberately imports none of these yet. Bundle the future integration
   // surface explicitly, so an otherwise-green App build cannot conceal errors.

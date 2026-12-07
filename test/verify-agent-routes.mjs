@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -1028,7 +1029,7 @@ console.log("agent routes verified");
 	const probeScript = `
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { handleOAuthRequest, writeStored } from ${JSON.stringify(new URL("../bin/codex-auth.mjs", import.meta.url).pathname)};
+import { handleOAuthRequest, writeStored } from ${JSON.stringify(fileURLToPath(new URL("../bin/codex-auth.mjs", import.meta.url)))};
 await writeStored({ access_token: "probe-access", refresh_token: "probe-refresh", expires_at: Date.now() + 3600000 });
 const server = createServer((req, res) => { handleOAuthRequest(req, res).catch(() => { if (!res.headersSent) { res.writeHead(502, { "content-type": "application/json" }); res.end("{}"); } }); });
 server.listen(0, "127.0.0.1");

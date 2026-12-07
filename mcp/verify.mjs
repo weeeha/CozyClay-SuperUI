@@ -21,7 +21,7 @@ const client = new Client({ name: "cozyclay-mcp-verify", version: "1.0.0" });
 await client.connect(new StdioClientTransport({
 	command: "node",
 	args: [SERVER],
-	env: { ...process.env, COZYCLAY_PROJECT_ROOT: new URL(".", import.meta.url).pathname },
+	env: { ...process.env, COZYCLAY_PROJECT_ROOT: fileURLToPath(new URL(".", import.meta.url)) },
 }));
 
 let failures = 0;
@@ -239,9 +239,9 @@ check("prompt carries both subjects", prompt.includes("detective") && prompt.inc
 
 /* ------------------------------- round-trip ------------------------------ */
 
-const file = new URL("./.verify-project.cclayproject", import.meta.url).pathname;
-const symlink = new URL("./.verify-project-link.cclayproject", import.meta.url).pathname;
-const hardlink = new URL("./.verify-project-hardlink.cclayproject", import.meta.url).pathname;
+const file = fileURLToPath(new URL("./.verify-project.cclayproject", import.meta.url));
+const symlink = fileURLToPath(new URL("./.verify-project-link.cclayproject", import.meta.url));
+const hardlink = fileURLToPath(new URL("./.verify-project-hardlink.cclayproject", import.meta.url));
 const fs = await import("node:fs/promises");
 await call("save_project", { path: file, name: "Verify" });
 check("save refuses implicit overwrite", (await call("save_project", { path: file })).startsWith("Could not write"), "overwrite unexpectedly succeeded");

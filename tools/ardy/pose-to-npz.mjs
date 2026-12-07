@@ -15,12 +15,13 @@
  * `motion_constraints.derive_bone_offsets`, which derives offsets from the clip
  * so it stays correct if ARDY ever reproportions cskel27.
  */
+import { fileURLToPath } from "node:url";
 import { readFileSync, mkdirSync } from "node:fs";
 import { dirname, basename, resolve } from "node:path";
 import { poseToCskel27 } from "../../src/ardy/to-cskel27.js";
 import { poseArraysToNpzMembers, writeNpz } from "./npz.mjs";
 
-const HERE = new URL(".", import.meta.url).pathname;
+const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "../..");
 
 function usage(message) {
