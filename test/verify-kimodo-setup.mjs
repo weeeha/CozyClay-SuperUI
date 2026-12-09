@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -41,7 +42,7 @@ assert.doesNotMatch(edit, /edited_range/);
 // --- install router: the dry-run route table -------------------------------
 // The router picks a backend from detected OS/arch/RAM/CUDA; the detection
 // inputs are env-overridable so the whole table runs offline in a dry-run.
-const SCRIPT = new URL("../tools/kimodo/setup-on-box.sh", import.meta.url).pathname;
+const SCRIPT = fileURLToPath(new URL("../tools/kimodo/setup-on-box.sh", import.meta.url));
 
 function dryRun(env = {}, args = []) {
 	const clean = { ...process.env };

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // End-to-end MorphGS exporter regression: FBX -> MorphGS rig, MorphGS Animation.step
 // ground truth -> CozyClay NPZ -> the real decodeMotionNpz/applyMotionFrame path.
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const root = resolve(new URL("..", import.meta.url).pathname);
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const morphgs = join(root, "tools/morphgs");
 const fbx = join(root, "public/models/x-bot-tpose.fbx");
 const work = mkdtempSync(join(tmpdir(), "cozyclay-morphgs-"));

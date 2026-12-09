@@ -37,6 +37,7 @@
  * Studio's sceneCalibration semantics); `--box` also writes contact.json, the
  * per-frame signed distance of the closest skinned vertex to a scene box.
  */
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -52,7 +53,7 @@ import { installPageHelpers, MASK_RGB, RIG_JOINTS } from "./page.mjs";
 import { boxCorners, parseSceneBox, sceneBoxRecord } from "./scene-box.mjs";
 import { isIdentityTransform, parseTransform, takeToNpzMembers, transformTake } from "./take-transform.mjs";
 
-const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = resolve(dirname(fileURLToPath(new URL(import.meta.url))), "../..");
 const WIDTH = 832;
 const HEIGHT = 480;
 const FPS = 24;

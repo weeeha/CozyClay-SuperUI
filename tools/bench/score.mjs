@@ -26,6 +26,7 @@
  *
  * Writes <out>/score.json, <out>/frames.csv and the renders in <out>/render-*.
  */
+import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, dirname, join, resolve } from "node:path";
@@ -52,7 +53,7 @@ import {
 	trajectoryError,
 } from "./metrics.mjs";
 
-const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = resolve(dirname(fileURLToPath(new URL(import.meta.url))), "../..");
 const RENDER = join(ROOT, "tools/gt-render/render.mjs");
 const ROOT_JOINT = "Hips";
 

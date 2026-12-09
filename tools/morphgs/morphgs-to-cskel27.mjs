@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // MorphGS render outputs (rot_params.npy [T,J,3], pred_joints.npy [T,J,3]; src/render.py:606-618) + x-bot rig txt -> cskel27 take npz.
 // usage: node morphgs-to-cskel27.mjs <mesh_ori_rig.txt> <rot_params.npy> <pred_joints.npy> <out.npz> [--fps 30] [--check]
+import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
-const COZY = process.env.COZYCLAY ?? new URL("../..", import.meta.url).pathname;
+const COZY = process.env.COZYCLAY ?? fileURLToPath(new URL("../..", import.meta.url));
 const { CSKEL27_JOINTS: CJ, CSKEL27_PARENTS: CP } = await import(`${COZY}/src/ardy/cskel27.js`);
 const { CSKEL27_NEUTRAL: NEU } = await import(`${COZY}/src/ardy/cskel27-neutral.js`);
 const { deriveBoneOffsets, forwardKinematics, matMul, matTranspose } = await import(`${COZY}/src/ardy/convert.js`);

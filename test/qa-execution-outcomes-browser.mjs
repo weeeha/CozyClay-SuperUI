@@ -4,6 +4,7 @@
 // node tools/qa-browser.mjs -- node test/qa-execution-outcomes-browser.mjs
 // Only the SDK and model are fakes; the browser, sanitizer, Agent HTTP/SSE,
 // MCP stdio server, WebSocket hub and editor mutations are real.
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
@@ -225,7 +226,7 @@ try {
 	await agent.close();
 	mcp = new Client({ name: "execution-qa", version: "1" });
 	await mcp.connect(new StdioClientTransport({
-		command: process.execPath, args: [new URL("../mcp/server.mjs", import.meta.url).pathname, "--live-port", String(livePort)],
+		command: process.execPath, args: [fileURLToPath(new URL("../mcp/server.mjs", import.meta.url)), "--live-port", String(livePort)],
 		env: { ...process.env }, stderr: "pipe",
 	}));
 	const workspace = once("Network.webSocketFrameReceived", (params) => {
